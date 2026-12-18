@@ -1,93 +1,1380 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#152d47"><title>حرف وتحدّي | دار الطيبين</title>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="لعبة إنسان حيوان خزعبلان متعددة الأجهزة: المضيف ينشئ غرفة برمز، واللاعبون ينضمون من جوالاتهم." />
+<link rel="icon" href="data:," />
+<title>خزعبلان — إنسان حيوان خزعبلان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-:root{--navy:#152d47;--ink:#23354b;--muted:#6c7b8f;--cream:#f8f7f2;--white:#fff;--accent:#ffcb56;--coral:#e97562;--teal:#127568;--green:#e3f3eb;--red:#fbebe7;--line:#e1e5e6;--shadow:0 9px 22px #152d470c}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}button,input,select{font:inherit}button{border:0;background:var(--navy);color:white;font-weight:700;border-radius:13px;padding:12px 18px;min-height:46px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e7a100;outline-offset:2px}button.accent{background:var(--accent);color:var(--navy)}button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}button.danger{background:var(--red);color:#a33d30;border:1px solid #f1c9c2}button.small{font-size:14px;min-height:40px;padding:8px 11px}input,select{width:100%;padding:13px;border:1px solid #d4dcdf;border-radius:12px;min-height:48px;background:#fcfdfc;color:var(--ink);font-size:16px}label{font-size:14px;font-weight:700;display:block;margin-bottom:5px}p{margin:5px 0 14px}h1,h2,h3{line-height:1.4;margin:0 0 12px}h2{font-size:21px}h3{font-size:17px}small,.smalltext{font-size:13px;color:var(--muted)}.shell{max-width:850px;margin:auto;padding:18px 14px 55px}.top{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;gap:10px}.brand{display:flex;gap:11px;align-items:center;line-height:1.4;font-weight:bold;font-size:19px}.logo{display:grid;place-items:center;width:43px;height:43px;background:var(--navy);color:var(--accent);border-radius:15px 7px 15px 7px;font-size:27px;box-shadow:3px 3px 0 var(--coral)}.brand small{display:block;font-weight:400}.hero{background:var(--navy);color:white;border-radius:25px;padding:24px;display:flex;align-items:center;justify-content:space-between;min-height:160px;gap:12px;margin:0 0 16px}.hero h1{font-size:clamp(27px,6vw,44px);margin:0 0 9px}.hero p{color:#dbe5ef;font-size:15px;max-width:360px;margin:0}.tiles{display:flex;align-items:center;gap:0;margin-left:6px}.tile{width:66px;height:66px;display:grid;place-items:center;color:var(--navy);background:var(--accent);border-radius:18px;font-size:37px;font-weight:900;transform:rotate(10deg)}.tile:last-child{margin-right:-10px;margin-top:49px;background:var(--coral);color:white;transform:rotate(-13deg)}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:var(--shadow);margin-bottom:15px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}.colgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.field{margin:13px 0}.tabs{display:flex;gap:8px;background:#e9eeed;padding:5px;border-radius:13px;margin:0 0 15px}.tabs button{flex:1;background:transparent;color:var(--muted);box-shadow:none;min-height:42px}.tabs button.active{background:#fff;color:var(--navy);box-shadow:0 2px 7px #152d4712}.full{width:100%}.note{background:#edf2f3;border-radius:12px;padding:12px;color:#4c6475;font-size:14px}.tag{display:inline-block;border-radius:99px;padding:4px 10px;background:#e5f3eb;color:var(--teal);font-size:13px;font-weight:700}.muted{color:var(--muted)}.error{color:#ab342c;background:var(--red);border-radius:11px;padding:11px;margin-bottom:12px;font-size:14px}.hidden{display:none!important}.code{font-weight:900;letter-spacing:.12em;font-size:clamp(27px,7vw,40px);direction:ltr;text-align:center;color:var(--navy);margin:8px 0}.code-input{text-align:center;font-size:23px;letter-spacing:.06em;text-transform:uppercase;direction:ltr}.avatar{display:grid;place-items:center;flex-shrink:0;width:42px;height:42px;background:#ffda82;color:var(--navy);border-radius:13px;font-size:19px;font-weight:900}.player{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.player:last-child{border-bottom:0}.name{flex:1;min-width:0;overflow-wrap:anywhere}.pts{font-size:24px;color:var(--teal);font-weight:900;line-height:1}.ready{color:var(--teal);font-size:14px}.waiting{color:var(--muted);font-size:14px}.gamebar{background:var(--navy);color:white;border-radius:23px;display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:15px}.letter{width:78px;height:78px;flex-shrink:0;background:var(--accent);color:var(--navy);border-radius:20px;box-shadow:4px 4px var(--coral);display:grid;place-items:center;font-size:50px;font-weight:900;line-height:1}.gamebar h2{font-size:22px;margin:4px 0}.gamebar small{color:#c4d4e4}.timer{direction:ltr;font-size:31px;font-variant-numeric:tabular-nums;font-weight:900;line-height:1.2;text-align:center}.timer.urgent{color:#ff9e88}.progress{height:6px;background:#ffffff35;border-radius:6px;overflow:hidden;margin:8px 0 0}.progress>i{display:block;height:100%;background:var(--accent);transition:width .2s linear}.question{padding:14px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0;padding-bottom:0}.qhead{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}.qnum{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#ffedba;color:#845a13;font-weight:bold;flex-shrink:0}.status-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:3px;flex-wrap:wrap}.answer{display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.answer:last-child{border:0}.answer .text{overflow-wrap:anywhere}.answer .points{font-weight:bold;border-radius:8px;padding:4px 8px;font-size:13px;white-space:nowrap}.points.unique{background:var(--green);color:var(--teal)}.points.invalid,.points.duplicate{background:var(--red);color:#a64436}.points.empty{background:#eee;color:#666}.answers-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:9px 0}.winner{text-align:center;background:#ffedb7;border:1px solid #efd58f}.winner h2{font-size:29px}.winner .trophy{font-size:48px}.sticky{position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--cream);z-index:3;display:flex;gap:10px;box-shadow:0 -8px 17px #f8f7f2d5}.sticky button{flex:1}.footer{text-align:center;margin:20px 0;color:var(--muted);font-size:13px}.dialog{border:0;border-radius:22px;padding:20px;width:min(94vw,500px);color:var(--ink);max-height:85vh;overflow:auto}.dialog::backdrop{background:#152d4790}.dialog .close{float:left}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;border-radius:13px;padding:13px 18px;box-shadow:0 6px 25px #0003;z-index:100;max-width:94vw}.online{font-size:13px;color:var(--teal);font-weight:bold}.online.off{color:#b04435}.pulse{display:inline-flex;gap:5px;align-items:center}.pulse::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.sectionhead h2{margin:0}.summary-score{display:flex;gap:8px;flex-wrap:wrap}.scorechip{border:1px solid var(--line);padding:6px 11px;background:#fff;border-radius:12px;font-size:14px}.scorechip b{color:var(--teal)}.system-message{text-align:center;padding:28px 10px}.system-message h2{margin:8px 0}.history{margin-top:18px}.history-line{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;margin-top:8px;padding:10px}.mini-letter{background:#ffedb7;color:#765114;width:38px;height:38px;flex-shrink:0;border-radius:9px;display:grid;place-items:center;font-size:23px;font-weight:900}
-@media(max-width:620px){.colgrid{grid-template-columns:1fr;gap:0}.hero{padding:18px;min-height:143px}.tile{width:49px;height:49px;font-size:30px}.tile:last-child{margin-top:35px}.card{padding:15px}.brand{font-size:17px}.brand small{font-size:11px}.logo{width:37px;height:37px;font-size:23px}.gamebar{padding:13px;gap:12px}.letter{width:62px;height:62px;border-radius:16px;font-size:41px}.gamebar h2{font-size:18px}.timer{font-size:26px}.answer{grid-template-columns:minmax(76px,1fr) minmax(78px,1.1fr) auto;gap:6px;font-size:14px}.answer .points{font-size:12px;padding:4px 6px}}
-</style></head><body><main class="shell"><header class="top"><div class="brand"><span class="logo">ح</span><div>حرف وتحدّي<small>ألعاب دار الطيبين</small></div></div><div class="row"><span id="online" class="online pulse hidden">متصل</span><button id="help" class="secondary small">كيف نلعب؟</button></div></header><div id="error" class="error hidden" role="alert"></div><div id="app"></div><footer class="footer">دار الطيبين · الإصدار 2.0</footer></main><dialog class="dialog" id="dialog"><div id="modal"></div></dialog><div id="toast" class="toast hidden" role="status"></div>
+  :root{
+    color-scheme: light dark;
+    --bg:#edf4ec; --bg2:#e2eee0; --card:#fffdf6; --card2:#f4f7ee;
+    --ink:#17301f; --muted:#5c7263; --line:#cfdcc9;
+    --green:#2e9e5b; --green-d:#1f7a43; --pink:#e75480; --amber:#e9a13b;
+    --red:#d64545; --blue:#3b82c4; --purple:#8b5cf6;
+    --chip0:#cdeac0; --chip1:#f9c9d8; --chip2:#fbe3a1; --chip3:#ddd0fb; --chip4:#bfe0f5; --chip5:#ffd9b8;
+    --shadow:0 10px 28px rgba(23,48,31,.13);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1a12; --bg2:#12241a; --card:#182a1e; --card2:#1d3325;
+      --ink:#eaf4ea; --muted:#a7bfa9; --line:#2c4634;
+      --green:#3fbf72; --green-d:#2e9e5b; --pink:#f27ba3; --amber:#f0b45a;
+      --red:#f07373; --blue:#6db3e8; --purple:#b79af8;
+      --chip0:#2c4d33; --chip1:#5a2f42; --chip2:#5c4a1e; --chip3:#3d3163; --chip4:#274b66; --chip5:#5f3d22;
+      --shadow:0 10px 28px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"IBM Plex Sans Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(560px 300px at 85% -60px, var(--bg2), transparent 70%),
+      var(--bg);
+    min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.font-head{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:disabled{cursor:not-allowed;opacity:.55}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 110px}
+  /* ---------- home ---------- */
+  .hero{text-align:center;padding:14px 0 6px}
+  .hero .strips{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
+  .hero .strips span{width:44px;height:12px;border-radius:4px;transform:rotate(-3deg)}
+  .hero .strips span:nth-child(1){background:var(--chip0);border:1.5px solid var(--green)}
+  .hero .strips span:nth-child(2){background:var(--chip1);border:1.5px solid var(--pink);transform:rotate(2deg)}
+  .hero .strips span:nth-child(3){background:var(--chip2);border:1.5px solid var(--amber);transform:rotate(-2deg)}
+  .hero .strips span:nth-child(4){background:var(--chip3);border:1.5px solid var(--purple);transform:rotate(3deg)}
+  .hero h1{margin:0;font-size:clamp(30px,7vw,44px);font-weight:900;line-height:1.25}
+  .hero h1 .w1{color:var(--green-d)} .hero h1 .w2{color:var(--pink)} .hero h1 .w3{color:var(--amber)}
+  .hero p{margin:8px auto 0;color:var(--muted);max-width:520px;line-height:1.8}
+  .rules{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+  .rules .rule{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+  .rules .rule b{font-family:"Cairo",sans-serif}
+  .rules .r10 b{color:var(--green-d)} .rules .r5 b{color:var(--amber)} .rules .r0 b{color:var(--red)}
+  .cards{display:grid;gap:16px;margin-top:18px}
+  @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .card h2{margin:0 0 4px;font-size:21px;font-weight:800}
+  .card .sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 14px}
+  label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+  input[type="text"],input[type="tel"],select{
+    width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--card2);padding:10px 14px;font-size:16px;outline:none;
+  }
+  input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
+  input.code-input{font-family:"Cairo",sans-serif;font-size:22px;font-weight:800;letter-spacing:4px;text-align:center;direction:ltr;text-transform:uppercase}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:12px 22px;border-radius:14px;border:1.5px solid transparent;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:17px;text-decoration:none;
+    transition:transform .08s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--green);color:#fff;width:100%;margin-top:16px}
+  .btn-primary:hover{background:var(--green-d)}
+  .btn-pink{background:var(--pink);color:#fff;width:100%;margin-top:16px}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-danger-ghost{background:transparent;border-color:color-mix(in srgb,var(--red) 55%,transparent);color:var(--red)}
+  .btn-sm{min-height:42px;padding:8px 16px;font-size:15px;border-radius:11px}
+  .switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;
+    background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:52px;cursor:pointer}
+  .switch-row .t{font-weight:600;font-size:15px}
+  .switch-row .d{display:block;color:var(--muted);font-size:13px;font-weight:400}
+  .switch{position:relative;width:52px;height:30px;flex:none}
+  .switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .switch .track{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:background .15s}
+  .switch .track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .15s}
+  .switch input:checked + .track{background:var(--green)}
+  .switch input:checked + .track::after{transform:translateX(-22px)}
+  .form-error{display:none;color:var(--red);font-weight:600;font-size:14px;margin-top:10px;line-height:1.7}
+  .form-error.show{display:block}
+  .howto{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .howto h3{margin:0 0 10px;font-size:17px}
+  .howto ol{margin:0;padding-inline-start:22px;line-height:2;color:var(--muted)}
+  .howto ol b{color:var(--ink)}
+  /* ---------- room header ---------- */
+  .room-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .room-code{font-family:"Cairo",sans-serif;font-weight:900;font-size:20px;background:var(--card);
+    border:1.5px dashed var(--green);border-radius:12px;padding:6px 14px;direction:ltr;letter-spacing:3px}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;
+    background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;min-height:34px}
+  .pill .dot{width:10px;height:10px;border-radius:50%;background:var(--amber);flex:none}
+  .pill.on .dot{background:var(--green)}
+  .pill.off .dot{background:var(--red)}
+  .spacer{flex:1}
+  .banner{display:none;border-radius:14px;padding:12px 16px;font-weight:600;line-height:1.7;margin-bottom:14px;
+    background:color-mix(in srgb,var(--amber) 18%,var(--card));border:1.5px solid var(--amber)}
+  .banner.show{display:block}
+  .panel{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .panel h2{margin:0 0 6px;font-size:22px;font-weight:800}
+  .panel .sub{color:var(--muted);line-height:1.8;margin:0}
+  .big-code{text-align:center;padding:10px 0 2px}
+  .big-code .num{font-family:"Cairo",sans-serif;font-weight:900;font-size:clamp(36px,11vw,56px);
+    letter-spacing:5px;direction:ltr;line-height:1.15;color:var(--green-d)}
+  .big-code .lbl{color:var(--muted);font-weight:600}
+  /* ---------- players ---------- */
+  .players{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .players li{display:flex;align-items:center;gap:10px;background:var(--card2);
+    border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:52px}
+  .avatar{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:16px;color:var(--ink)}
+  .players .nm{font-weight:700}
+  .tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--chip2);border:1px solid var(--amber)}
+  .tag.host{background:var(--chip0);border-color:var(--green)}
+  .tag.me{background:var(--chip4);border-color:var(--blue)}
+  .presence{margin-inline-start:auto;font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .presence .dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .presence.on{color:var(--green-d)} .presence.on .dot{background:var(--green)}
+  .kick{margin-inline-start:4px;background:transparent;border:1.5px solid var(--line);color:var(--red);
+    border-radius:10px;min-width:40px;min-height:40px;font-weight:800;font-size:15px}
+  .empty{color:var(--muted);text-align:center;padding:16px;line-height:1.8}
+  /* ---------- playing ---------- */
+  .round-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .letter-badge{width:78px;height:78px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--chip1);border:3px solid var(--pink);font-family:"Cairo",sans-serif;
+    font-weight:900;font-size:42px;line-height:1}
+  .round-meta{min-width:150px}
+  .round-meta .r{font-family:"Cairo",sans-serif;font-weight:800;font-size:19px}
+  .round-meta .g{color:var(--muted);font-size:14px;margin-top:2px}
+  .timer{margin-inline-start:auto;text-align:center}
+  .timer .t{font-family:"Cairo",sans-serif;font-weight:900;font-size:34px;line-height:1.1;direction:ltr}
+  .timer.low .t{color:var(--red)}
+  .timer .lbl{color:var(--muted);font-size:12px;font-weight:600}
+  .timer-bar{height:10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin:14px 0 4px}
+  .timer-bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .3s linear, background .3s}
+  .timer-bar.low i{background:var(--red)}
+  .q-list{display:grid;gap:10px;margin-top:16px}
+  .q-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);
+    border-radius:14px;padding:10px 12px}
+  .q-num{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:18px}
+  .q-body{flex:1;min-width:0}
+  .q-text{font-weight:700;font-size:16px;margin-bottom:6px}
+  .q-row input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;
+    background:var(--card2);padding:8px 12px;font-size:16px;outline:none}
+  .q-row input:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
+  .q-row input.filled{border-color:var(--green)}
+  .progress-list{display:grid;gap:8px;margin-top:12px}
+  .progress-row{display:flex;align-items:center;gap:10px;background:var(--card2);border:1.5px solid var(--line);
+    border-radius:12px;padding:9px 14px;min-height:48px}
+  .progress-row .nm{font-weight:700}
+  .progress-row .cnt{margin-inline-start:auto;font-weight:700;color:var(--muted);font-size:14px}
+  .done-tag{color:var(--green-d);font-weight:800;font-size:13px}
+  /* ---------- judging ---------- */
+  .judge-q{margin-top:18px}
+  .judge-q-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .judge-q-head .q-text{font-size:18px;margin:0}
+  .ans-grid{display:grid;gap:10px}
+  @media(min-width:640px){.ans-grid{grid-template-columns:1fr 1fr}}
+  .ans-card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+  .ans-card.wrong{opacity:.72;border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
+  .ans-card .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
+  .ans-card .ans{font-size:19px;font-weight:700;margin:6px 0 10px;word-break:break-word;min-height:28px}
+  .ans-card .ans.empty-ans{color:var(--muted);font-weight:500;font-size:15px}
+  .ans-foot{display:flex;align-items:center;gap:8px}
+  .mark-btn{min-height:44px;min-width:76px;padding:8px 16px;border-radius:11px;border:1.5px solid var(--line);
+    background:var(--card2);font-family:"Cairo",sans-serif;font-weight:800;font-size:15px}
+  .mark-btn.sel-ok{background:var(--green);border-color:var(--green);color:#fff}
+  .mark-btn.sel-no{background:var(--red);border-color:var(--red);color:#fff}
+  .mark-chip{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:11px;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:15px;border:1.5px solid var(--line);background:var(--card2)}
+  .mark-chip.ok{background:color-mix(in srgb,var(--green) 18%,var(--card));border-color:var(--green);color:var(--green-d)}
+  .mark-chip.no{background:color-mix(in srgb,var(--red) 14%,var(--card));border-color:var(--red);color:var(--red)}
+  .pts{margin-inline-start:auto;font-family:"Cairo",sans-serif;font-weight:900;font-size:18px;
+    min-width:52px;text-align:center;border-radius:10px;padding:7px 8px;background:var(--card2);border:1.5px solid var(--line)}
+  .pts.p10{color:var(--green-d);border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--card))}
+  .pts.p5{color:var(--amber);border-color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,var(--card))}
+  .pts.p0{color:var(--muted)}
+  .judge-totals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .judge-totals .jt{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+  .judge-totals .jt b{font-family:"Cairo",sans-serif;color:var(--green-d)}
+  /* ---------- standings ---------- */
+  .standings{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .standings li{display:flex;align-items:center;gap:12px;background:var(--card2);
+    border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:60px}
+  .standings li.first{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,var(--card))}
+  .rank{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-family:"Cairo",sans-serif;font-weight:900;background:var(--card);border:1.5px solid var(--line)}
+  li.first .rank{background:var(--amber);border-color:var(--amber);color:#fff}
+  .standings .nm{font-weight:800;font-size:17px}
+  .standings .round-pts{color:var(--muted);font-size:13px;font-weight:600}
+  .standings .total{margin-inline-start:auto;font-family:"Cairo",sans-serif;font-weight:900;font-size:24px}
+  .winner{text-align:center;padding:8px 0 2px}
+  .winner .cup{font-family:"Cairo",sans-serif;font-weight:900;font-size:clamp(26px,6vw,36px);color:var(--amber)}
+  .winner .who{font-family:"Cairo",sans-serif;font-weight:900;font-size:clamp(30px,8vw,44px);line-height:1.3}
+  /* ---------- sticky action bar ---------- */
+  .action-bar{position:fixed;inset-inline:0;bottom:0;z-index:20;
+    background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);
+    border-top:1.5px solid var(--line);
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .action-bar .inner{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .action-bar .btn{margin-top:0;width:auto;flex:1;min-width:150px}
+  .action-bar .hint{color:var(--muted);font-weight:600;font-size:14px}
+  .toast{position:fixed;inset-inline:16px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    z-index:30;max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);
+    border-radius:14px;padding:13px 18px;font-weight:700;text-align:center;line-height:1.7;
+    opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+  .toast.show{opacity:1;transform:none}
+  .waiting{text-align:center;padding:34px 20px}
+  .spinner{width:46px;height:46px;margin:0 auto 16px;border-radius:50%;
+    border:5px solid var(--line);border-top-color:var(--green);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.spinner{animation:none}.btn{transition:none}}
+  .mt{margin-top:16px}.center{text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js"></script>
 <script>
-'use strict';
-const $=s=>document.querySelector(s), app=$('#app'), dialog=$('#dialog'), modal=$('#modal');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const colors=['#ffda82','#bce7d8','#f8c6bb','#d5c8ee','#b8d9fa','#f7d2eb','#dcebb4','#f8d8a8','#d4e3ec','#e9ccd4','#d7e8ef','#cde5c8'];
-const STORE='harf-tahaddi-v2-session', DRAFT='harf-tahaddi-v2-draft';
-let session=null,s=null,mode='create',openName='',openCode='',rounds=5,duration=60,offset=0,draft=[],roundKey='',pendingTimer=0,toastTimer=0,pollTimer=0,requestSeq=0,appliedSeq=0,online=true,submitting=false,writing=false,dirty=false;
-try{session=JSON.parse(localStorage.getItem(STORE)||'null');openCode=new URL(location.href).searchParams.get('room')||'';if(openCode)mode='join';if(session&&openCode&&session.code!==openCode.toUpperCase())session=null}catch{}
-function saveSession(){try{if(session)localStorage.setItem(STORE,JSON.stringify(session));else localStorage.removeItem(STORE)}catch{}}
-function saveDraft(){try{localStorage.setItem(DRAFT,JSON.stringify({key:roundKey,answers:draft}))}catch{}}
-function fail(msg){const e=$('#error');e.textContent=msg;e.classList.remove('hidden')}
-function clearError(){$('#error').classList.add('hidden')}
-function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),3000)}
-function setOnline(value){online=value;const e=$('#online');e.classList.toggle('hidden',!session);e.classList.toggle('off',!value);e.textContent=value?'متصل':'انقطع الاتصال'}
-function showHelp(){modal.innerHTML='<button class="secondary small close" data-act="close">إغلاق</button><h2>كيف نلعب؟</h2><p>أحدكم ينشئ غرفة ويرسل رمزها إلى بقية اللاعبين. لكل شخص جواله الخاص.</p><ol><li>يظهر للجميع حرف واحد وبطاقة عشوائية تحتوي على أسئلة محددة.</li><li>اكتب إجابات تبدأ بالحرف ثم اضغط إرسال. إجاباتك مخفية عن الآخرين حتى انتهاء الجولة.</li><li>الإجابة الصحيحة التي كتبها لاعب واحد فقط = ١٠ نقاط. إذا كتب اثنان أو أكثر الإجابة نفسها، تُلغى للجميع. الإجابة الخاطئة أو الفارغة = صفر.</li></ol><p class="note">يُقارن الخادم الإجابات ببنك محدود لكل سؤال. الصيغ الشائعة للكلمة نفسها تُحسب كإجابة واحدة. يمكن تجاهل «الـ» التعريف. تظهر قائمة الإجابات المقبولة بعد الجولة.</p><p class="smalltext">الغرفة صالحة لمدة ١٢ ساعة بعد آخر تحديث. لا تستخدم أسماء حساسة.</p>';if(!dialog.open)dialog.showModal()}
-function avatar(p,i){return '<span class="avatar" style="background:'+colors[i%colors.length]+'">'+esc(p.name[0])+'</span>'}
-function playerList(phase){if(!s)return '';let ps=phase==='scores'?[...s.players].sort((a,b)=>b.total-a.total):s.players;
- return ps.map((p,i)=>'<div class="player">'+avatar(p,s.players.findIndex(x=>x.id===p.id))+'<div class="name"><strong>'+esc(p.name)+'</strong><div class="smalltext">'+(p.id===s.me?'أنت · ':'')+(p.id===s.hostId?'صاحب الغرفة':'')+'</div></div>'+
- (phase==='scores'?'<span class="pts">'+ar(p.total)+'</span>':phase==='lobby'?(s.me===s.hostId&&p.id!==s.me?'<button class="danger small" data-act="remove" data-id="'+esc(p.id)+'">حذف</button>':'<span class="tag">جاهز</span>'):(p.submitted?'<span class="ready">✓ أرسل</span>':'<span class="waiting">يجيب…</span>'))+'</div>').join('')}
-function showHome(){
- app.innerHTML='<section class="hero"><div><h1>حرف وتحدّي!</h1><p>اختاروا كلماتكم بذكاء… إذا تكررت الإجابة، تختفي نقاطها من الجميع.</p></div><div class="tiles" aria-hidden="true"><span class="tile">ح</span><span class="tile">؟</span></div></section>'+
- '<section class="card"><div class="tabs"><button data-act="tab" data-value="create" class="'+(mode==='create'?'active':'')+'">إنشاء غرفة</button><button data-act="tab" data-value="join" class="'+(mode==='join'?'active':'')+'">انضمام برمز</button></div><div class="field"><label for="name">اسم اللاعب</label><input id="name" type="text" maxlength="22" value="'+esc(openName)+'" placeholder="اسمك في اللعبة"></div>'+
- (mode==='create'?'<div class="colgrid"><div class="field"><label for="rounds">عدد البطاقات</label><select id="rounds">'+[3,5,10,15,20].map(n=>'<option value="'+n+'" '+(rounds===n?'selected':'')+'>'+ar(n)+' بطاقات</option>').join('')+'</select></div><div class="field"><label for="duration">وقت البطاقة</label><select id="duration">'+[30,45,60,90,120].map(n=>'<option value="'+n+'" '+(duration===n?'selected':'')+'>'+ar(n)+' ثانية</option>').join('')+'</select></div></div>':'<div class="field"><label for="code">رمز الغرفة</label><input id="code" autocomplete="off" class="code-input" maxlength="8" value="'+esc(openCode)+'" placeholder="XXXXXXXX"></div>')+
- '<button class="accent full" data-act="'+mode+'">'+(mode==='create'?'إنشاء غرفة اللعب':'دخول الغرفة')+'</button></section><section class="card"><h2>قواعد التحدّي</h2><div class="row between"><span>إجابة صحيحة وفريدة</span><strong style="color:var(--teal)">١٠ نقاط</strong></div><div class="row between"><span>إجابة مكررة أو غير مقبولة</span><strong style="color:#a64436">٠ نقطة</strong></div><p class="note" style="margin:13px 0 0">٢٠ بطاقة أصلية · حتى ١٢ لاعبًا · لا حاجة إلى حكم.</p></section>';
+"use strict";
+/* ============ البيانات الأصلية: 18 مجموعة × 10 أسئلة ============ */
+var GROUPS = [
+["تحط له منبه","يحتوي على أرقام","بلد فقير","مكياج","أماكن تروح بالمشلح","نكهة معسل","اسم عالم","شي خشن","موجود في الحمام","أكلة"],
+["فيلم مصري","يسبب أرق","ظاهرة طبيعية","حالة نفسية","عضو في الجسم","لهجة","عقاب الأطفال","موجود في حديقة الحيوان","يتقدم في حديقة الحيوان","شي حلى"],
+["صفة حلوة","مناسبة تتصور فيها","ساندويتش","تسويه لحماتك غصب عنك","يودي ورا الشمس","ماركة ملابس","ما تشتريه","دائري","موجود في الملاهي","سبب للعنوسة"],
+["اسم أغنية","يرفع الضغط","برنامج في التلفزيون","شي حاد","يجيب الهيبة","يطلبه الزوج","حلا","اسم شخصية كرتونية","يطير","أصغر من حجم الكف"],
+["شي ممنوع","يسبب مشكلة للزوج","وحدة قياسية","يتقلد","موجود في المطعم","يجيب الصداع","السيدات تشتري منه كثير","علامة حب","جهاز إلكتروني","صفة في الطيور"],
+["يسوي صوت","حشرات","بمقاسات مختلفة","لقب","يجيب تأنيب ضمير","اسم حجر كريم","فريق كورة","يتسوى أول يوم عيد","يسبب حساسية","موجود في المطبخ"],
+["دواء","كلمة غزل","موجود في السيارة","شي يطلع المجرم براءة","ينحف","سبب للأم تعرص عيونها","شي يهدي الأعصاب","تسويه عشان يعجب فيك الطرف الآخر","اسم ممثل","فاكهة"],
+["يحتاج موعد","تاخذه للبر معك","موقع ممنوع الاختلاط فيه","يرفع المعنويات","يجيب الغيرة بين البنات","بلد متحضر","تضرب به","يوجد منه فردتين","موجود في المطار","يحتاج واسطة"],
+["أدوات تصليح","أكلة رجيم","موجود في الديوانية","هامور في برنامج التواصل الاجتماعي","تاخذه معاك البحر","شكل هندسي","تسويه لما تعصب","شي تحبه الحماة","البنت تحتاج فيه موافقة ولي الأمر","يحتاج رخصة"],
+["يجيب حموضة","ما تحبه في الجيران","وجبة سريعة","كلمة من ٤ حروف","تاخذه معك وأنت خارج","تحتفل به","عاصمة","نوع رياضة","موجود في غرفة النوم","يجيب حشرات"],
+["شي ريحته حلوة","تقط فيه","تحية","تقول له قبل ما تقفل الباب","موجود في غرفة العمليات","وسواس قهري","فعل رومانسي","دبش","تشتري منه ألوان مختلفة","كلمة يتلخبط فيها"],
+["ينشحن","تهرب منه","لزج","هواية جمع الـ...","شي ينرفز يسويه السواق","اسم تنادي به","نوع سيارة","يضحك","يعدي","موجود في الكمبيوتر"],
+["اسم كتاب","يعصر عصير","يضيع","شي ريحته معفنة","موجود في الفضاء","بهارات","عملة","وسيلة مواصلات","مرض","يدخل السجن"],
+["يخوف الأطفال","ما تسافر بدونه","عذر للتأخير","اسم صحابي","موجود في الملعب","تتحصن منه","أمك تقولك عليه عيب","تلاقيه تحت السرير","حالة الطقس","شي تسويه نهاية الأسبوع"],
+["كوكب","يحتاج رقم سري","شي تكتب عليه","إكسسوارات","لون","اسم شوكولاتة","حيوان مفترس","اختراع","اسم كاتب","موضة"],
+["مناسبة","له انتهاء صلاحية","مغامرة","يسبب توتر","وظيفة","ينحط في الشعر","فرقة موسيقية","يسبب عقوق","لبس","موجود في المستشفى"],
+["صفة سيئة","حلم","يخوف","اسم مغني","سبب طلاق","ينور","يطلبه المدير آخر دقيقة","يسبب تسمم","برنامج في اليوتيوب","تحتاج حكم فيه"],
+["تحوش عشان تشتريه","سبب تأخذ عشانه قرض","بلد تروح شهر عسل","خضار","معلم سياحي","يخوف","تكلم الشرطة لو...","يسبب إدمان","شخصية بقوة خارقة","اسم مسلسل"]
+];
+var LETTERS = ["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي"];
+var TOTAL_ROUNDS = 10, MAX_PLAYERS = 12;
+var BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
+
+/* ============ أدوات ============ */
+function $(s, r){ return (r||document).querySelector(s); }
+function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,10); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function chipColor(i){ return "var(--chip" + (i % 6) + ")"; }
+var toastTimer = null;
+function toast(msg){
+  var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3800);
 }
-function lobby(){let host=s.me===s.hostId;app.innerHTML='<section class="card"><div class="sectionhead"><h2>غرفة اللعب</h2><span class="tag">'+ar(s.players.length)+' / ١٢</span></div><p class="muted">أرسل هذا الرمز لبقية اللاعبين.</p><div class="code">'+esc(s.code)+'</div><div class="row"><button class="secondary grow" data-act="copy">نسخ رمز الغرفة</button><button class="secondary grow" data-act="share">مشاركة الرابط</button></div></section><section class="card"><div class="sectionhead"><h2>اللاعبون</h2><span class="smalltext">بانتظار الانضمام</span></div>'+playerList('lobby')+'</section><section class="card"><div class="row between"><span>عدد البطاقات</span><b>'+ar(s.rounds)+'</b></div><div class="row between"><span>وقت البطاقة</span><b>'+ar(s.duration)+' ثانية</b></div></section>'+
- (host?'<button class="accent full" data-act="start" '+(s.players.length<2?'disabled':'')+'>ابدأ التحدّي</button>':'<p class="note">صاحب الغرفة سيبدأ اللعبة عند اكتمال اللاعبين.</p>')+'<button class="secondary full" style="margin-top:8px" data-act="leave">مغادرة الغرفة</button>';
+function normalizeAnswer(s){
+  if(!s) return "";
+  s = String(s).trim().toLowerCase();
+  s = s.replace(/[\u064B-\u065F\u0670\u0640]/g, "");        /* تشكيل وتطويل */
+  s = s.replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+       .replace(/ؤ/g, "و").replace(/ئ/g, "ي");
+  s = s.replace(/[^\u0621-\u064A0-9]/g, "");                 /* مسافات وترقيم */
+  if(s.length >= 5 && s.indexOf("ال") === 0) s = s.slice(2); /* ال التعريف */
+  return s;
 }
-function formatTime(ms){let sec=Math.ceil(Math.max(0,ms)/1000);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
-function timeLeft(){return Math.max(0,(s?.deadline||0)-Date.now()-offset)}
-function gamebar(){return '<div class="gamebar"><div class="letter">'+esc(s.card.letter)+'</div><div class="grow"><small>البطاقة '+ar(s.round)+' من '+ar(s.rounds)+'</small><h2>'+esc(s.card.title)+'</h2><div class="progress"><i id="bar"></i></div></div><div><div class="timer" id="timer">'+formatTime(timeLeft())+'</div><small>الوقت المتبقي</small></div></div>'}
-function playing(){
- app.innerHTML=gamebar()+'<section class="card" id="entry"><div class="status-strip"><h2 style="margin:0">'+(s.mySubmitted?'تم إرسال الإجابات':'أجب بحرف '+esc(s.card.letter))+'</h2><span class="smalltext" id="answerCount"></span></div>'+
- (s.mySubmitted?'<div class="system-message"><div style="font-size:43px">✓</div><h2>أُرسلت إجاباتك</h2><p class="muted">انتظر بقية اللاعبين أو انتهاء الوقت. لن تُكشف الإجابات قبل ذلك.</p></div>':s.card.questions.map((q,i)=>'<div class="question"><div class="qhead"><span class="qnum">'+ar(i+1)+'</span><strong>'+esc(q)+'</strong></div><input type="text" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="60" data-answer="'+i+'" placeholder="اكتب إجابتك" value="'+esc(draft[i]||'')+'" aria-label="إجابة السؤال '+ar(i+1)+'"></div>').join(''))+'</section><section class="card"><h2>حالة اللاعبين</h2><div id="players">'+playerList('playing')+'</div></section>'+
- (s.mySubmitted?'':'<div class="sticky"><button class="accent" data-act="submit">إرسال الإجابات</button></div>');
- updateClock();updateCount();
+function answeredCount(arr){
+  if(!arr) return 0;
+  return arr.filter(function(a){ return a && String(a).trim(); }).length;
 }
-function updateCount(){let el=$('#answerCount');if(el&&s?.card&&!s.mySubmitted)el.textContent=ar(draft.filter(x=>x.trim()).length)+' / '+ar(s.card.questions.length)+' · '+(!online?'غير متصل':writing||dirty?'جاري الحفظ…':'محفوظة')}
-function updateClock(){let t=$('#timer'),bar=$('#bar');if(!s||s.phase!=='playing'||!t)return;let ms=timeLeft();t.textContent=formatTime(ms);t.classList.toggle('urgent',ms<=10000);if(bar)bar.style.width=(Math.min(1,ms/(s.duration*1000))*100)+'%';if(ms===0){app.querySelectorAll('[data-answer], [data-act="submit"]').forEach(e=>e.disabled=true);if(!s.mySubmitted&&!submitting&&dirty){clearTimeout(pendingTimer);flushDraft();} }}
-function result(){
- let r=s.result,host=s.hostId===s.me,finished=s.phase==='finished',max=Math.max(...s.players.map(p=>p.total)),winner=s.players.filter(p=>p.total===max);
- app.innerHTML=(finished?'<section class="card winner"><div class="trophy">🏆</div><p class="muted">'+(winner.length>1?'تعادل المركز الأول':'بطل التحدّي')+'</p><h2>'+winner.map(p=>esc(p.name)).join(' و ')+'</h2><p><strong>'+ar(max)+' نقطة</strong></p></section>':'<section class="card"><div class="row"><span class="letter" style="width:56px;height:56px;font-size:35px">'+esc(r.letter)+'</span><div><h2 style="margin:0">نتيجة البطاقة '+ar(s.round)+'</h2><span class="muted smalltext">'+esc(r.title)+'</span></div></div><div class="summary-score" style="margin-top:15px">'+r.scores.map(p=>'<span class="scorechip">'+esc(p.name)+' <b>+'+ar(p.points)+'</b></span>').join('')+'</div></section>')+
- '<section class="card"><h2>الترتيب '+(finished?'النهائي':'الحالي')+'</h2>'+playerList('scores')+'</section>'+
- '<section class="card"><h2>الإجابات والتحكيم الآلي</h2>'+r.questions.map((q,i)=>'<div class="question"><div class="qhead"><span class="qnum">'+ar(i+1)+'</span><strong>'+esc(q.prompt)+'</strong></div>'+q.answers.map(a=>'<div class="answer"><div class="name">'+esc(a.name)+'</div><div class="text">'+esc(a.answer||'—')+'</div><span class="points '+a.status+'">'+({unique:'١٠ · فريدة',duplicate:'٠ · مكررة',invalid:'٠ · غير مقبولة',empty:'٠ · فارغة'}[a.status])+'</span></div>').join('')+'<div class="smalltext" style="margin-top:7px">المقبولة: '+q.accepted.map(esc).join('، ')+'</div></div>').join('')+'</section>'+
- (finished?'<section class="card"><h2>البطاقات المكتملة</h2>'+s.history.map(h=>'<div class="history-line"><span class="mini-letter">'+esc(h.letter)+'</span><div class="grow"><b>'+esc(h.title)+'</b><div class="smalltext">'+h.scores.map(p=>esc(p.name)+': '+ar(p.points)).join(' · ')+'</div></div></div>').join('')+'</section>':'')+
- (host?'<div class="sticky"><button class="accent" data-act="'+(finished?'again':'next')+'">'+(finished?'مباراة جديدة':'البطاقة التالية')+'</button></div>':'<p class="note">'+(finished?'انتهت المباراة. يمكنك الرجوع للصفحة الرئيسية.':'انتظر صاحب الغرفة ليبدأ البطاقة التالية.')+'</p>')+(finished?'<button class="secondary full" data-act="home">الصفحة الرئيسية</button>':'');
+/* النقاط: صحيحة منفردة 10، صحيحة مكررة 5، خاطئة/فارغة 0 */
+function computePoints(answers, marks, playerIds){
+  var perQ = {}, total = {};
+  playerIds.forEach(function(id){ perQ[id] = []; total[id] = 0; });
+  for(var q = 0; q < 10; q++){
+    var counts = {};
+    playerIds.forEach(function(id){
+      var a = answers[id] && answers[id][q];
+      var ok = marks[id] && marks[id][q] && a && String(a).trim();
+      if(ok){ var n = normalizeAnswer(a); if(n) counts[n] = (counts[n]||0) + 1; }
+    });
+    playerIds.forEach(function(id){
+      var a = answers[id] && answers[id][q];
+      var ok = marks[id] && marks[id][q] && a && String(a).trim();
+      var pts = 0;
+      if(ok){ var n = normalizeAnswer(a); pts = (n && counts[n] > 1) ? 5 : 10; }
+      perQ[id][q] = pts; total[id] += pts;
+    });
+  }
+  return { perQ: perQ, total: total };
 }
-function render(){if(!s)showHome();else if(s.phase==='lobby')lobby();else if(s.phase==='playing')playing();else if(s.phase==='results'||s.phase==='finished')result();setOnline(online)}
-function accept(newState,seq){if(seq<appliedSeq)return;appliedSeq=seq;const prev=s;s=newState;offset=newState.serverNow-Date.now();let k=session?.code+'|'+s.roundId;if(s.phase==='playing'&&roundKey!==k){roundKey=k;draft=[...s.myAnswers];try{let cached=JSON.parse(localStorage.getItem(DRAFT)||'null');if(cached?.key===k&&cached.answers?.length===draft.length&&!s.mySubmitted){draft=cached.answers;dirty=true;}}catch{};if(dirty&&!s.mySubmitted)scheduleDraft();}else if(s.phase!=='playing'){roundKey='';draft=[];dirty=false;clearTimeout(pendingTimer)}
- if(prev&&prev.phase==='playing'&&s.phase==='playing'&&prev.roundId===s.roundId&&prev.mySubmitted===s.mySubmitted){let p=$('#players');if(p)p.innerHTML=playerList('playing');updateClock();updateCount()}else if(!prev||JSON.stringify({...prev,serverNow:0})!==JSON.stringify({...s,serverNow:0}))render();setOnline(true)}
-async function api(action,data={},quiet=false){
- const seq=++requestSeq;const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000);
- try{
- let b={...(session||{}),...data};let res=await fetch('/api/'+action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),signal:controller.signal});let j;
- try{j=await res.json()}catch{throw new Error('تحتاج اللعبة إلى فتح الرابط المستضاف؛ المزامنة لا تعمل من ملف محلي.')}
- if(!res.ok){if(res.status===401||res.status===404&&action==='state'){session=null;s=null;saveSession();render();}throw new Error(j.error||'تعذر تنفيذ الطلب.')}
- if(j.token){session={code:j.state.code,token:j.token};saveSession();appliedSeq=0;}
- if(j.state)accept(j.state,seq);else if(j.left){session=null;s=null;saveSession();render();}
- setOnline(true);if(!quiet)clearError();return j;
- }catch(e){if(e.name==='AbortError'||e instanceof TypeError){setOnline(false);if(!quiet)fail('انقطع الاتصال. تأكد من الإنترنت وأعد المحاولة.');}else if(!quiet||!session)fail(e.message);return null;}finally{clearTimeout(timeout)}
+
+/* ============ حالة العميل ============ */
+var role = null;              /* host | player */
+var pool = null;
+var code = "";
+var myId = "", myName = "", sessionId = uid();
+var host = null;              /* حالة اللعبة عند المضيف (مصدر الحقيقة) */
+var remote = null;            /* آخر حالة وصلت للاعب */
+var boundHostId = null, lastSeq = -1, clockOffset = 0;
+var hostOffline = false, welcomed = false, joinError = "", waitingSince = 0;
+var myAnswers = [], myDone = false, flushedAtZero = false;
+var renderKey = "";
+var confirmAction = "";       /* تأكيد بخطوتين */
+var seenMsg = {};             /* منع تكرار رسائل اللاعبين عند المضيف */
+var timers = [];
+function every(ms, fn){ var id = setInterval(fn, ms); timers.push(id); return id; }
+function clearTimers(){ timers.forEach(clearInterval); timers = []; }
+
+/* رمز الغرفة 8 رموز غير قابلة للتخمين عمليًا، وكل الرسائل مشفرة بمفتاح
+   مشتق منه، واسم الموضوع مشتق تشفيريًا فلا يظهر الرمز على الوسيط العام. */
+var CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function genCode(){
+  var bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return Array.prototype.map.call(bytes, function(b){
+    return CODE_ALPHABET[b % CODE_ALPHABET.length];
+  }).join("");
 }
-async function poll(){if(session&&!submitting)await api('state',{},true);pollTimer=setTimeout(poll,s?.phase==='playing'?850:1600)}
-function scheduleDraft(){if(!s||s.phase!=='playing'||s.mySubmitted)return;dirty=true;clearTimeout(pendingTimer);pendingTimer=setTimeout(flushDraft,250);updateCount()}
-async function flushDraft(){if(writing||!dirty||!s||s.phase!=='playing'||s.mySubmitted)return;writing=true;dirty=false;let sending=[...draft],id=s.roundId;updateCount();let r=await api('draft',{roundId:id,answers:sending},true);writing=false;if(!r&&s?.phase==='playing'&&timeLeft()>0)dirty=true;if(dirty&&s?.phase==='playing'&&timeLeft()>0){clearTimeout(pendingTimer);pendingTimer=setTimeout(flushDraft,r?100:500)}updateCount()}
-async function send(){if(!s||s.mySubmitted||submitting)return;submitting=true;clearTimeout(pendingTimer);let b=$('[data-act="submit"]');if(b)b.disabled=true;let id=s.roundId,answers=[...draft];let j=await api('submit',{roundId:id,answers});dirty=!j&&s?.phase==='playing'&&!s.mySubmitted;submitting=false;if(!j&&b){b.disabled=false;scheduleDraft();}}
-function captureHome(){openName=$('#name')?.value||openName;openCode=$('#code')?.value||openCode;rounds=Number($('#rounds')?.value||rounds);duration=Number($('#duration')?.value||duration)}
-async function copyText(v){try{await navigator.clipboard.writeText(v);toast('تم النسخ')}catch{prompt('انسخ هذا الرمز أو الرابط:',v)}}
-function share(){let u=new URL(location.href);u.search='';u.searchParams.set('room',s.code);if(navigator.share)navigator.share({title:'حرف وتحدّي',text:'انضم إلى غرفتنا برمز '+s.code,url:u.href}).catch(()=>{});else copyText(u.href)}
-document.addEventListener('input',e=>{if(e.target.dataset.answer!==undefined){draft[+e.target.dataset.answer]=e.target.value;saveDraft();scheduleDraft();}});
-document.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b||b.disabled)return;if(b.id==='help'){showHelp();return}let a=b.dataset.act;if(!a)return;
- if(a==='close'){dialog.close();return}
- if(a==='tab'){captureHome();mode=b.dataset.value;clearError();render();return}
- if(a==='create'||a==='join'){captureHome();if(!openName.trim()){fail('اكتب اسمك أولًا.');return}b.disabled=true;let j=await api(a,{name:openName,code:openCode,rounds,duration});if(!j)b.disabled=false;return}
- if(a==='copy'){copyText(s.code);return}if(a==='share'){share();return}if(a==='submit'){send();return}
- if(a==='home'){session=null;s=null;saveSession();clearError();render();return}
- b.disabled=true;
- if(a==='start')await api('start');
- if(a==='next')await api('next',{roundId:s.roundId});
- if(a==='again')await api('again');
- if(a==='remove')await api('remove',{id:b.dataset.id});
- if(a==='leave'){await api('leave');}
- if(b.isConnected)b.disabled=false;
+function formatCode(c){ return c.length === 8 ? c.slice(0, 4) + "-" + c.slice(4) : c; }
+function normalizeCodeInput(s){
+  return String(s || "").toUpperCase().replace(/[^A-Z2-9]/g, "");
+}
+var roomKey = null, topicBaseStr = "";
+function baseTopic(){ return topicBaseStr; }
+function stateTopic(){ return baseTopic() + "/state"; }
+function presenceTopic(){ return baseTopic() + "/presence"; }
+function toHostTopic(){ return baseTopic() + "/to-host"; }
+function toPlayerTopic(id){ return baseTopic() + "/to-player/" + id; }
+function bytesToB64(bytes){
+  var s = "";
+  for(var i = 0; i < bytes.length; i += 8192)
+    s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+  return btoa(s);
+}
+function b64ToBytes(b64){
+  var s = atob(b64), bytes = new Uint8Array(s.length);
+  for(var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+  return bytes;
+}
+function deriveRoomCrypto(roomCode){
+  var enc = new TextEncoder();
+  return crypto.subtle.importKey("raw", enc.encode(roomCode), "PBKDF2", false, ["deriveBits"])
+    .then(function(base){
+      return crypto.subtle.deriveBits(
+        { name: "PBKDF2", salt: enc.encode("khazabalan-room-v1"),
+          iterations: 60000, hash: "SHA-256" }, base, 512);
+    })
+    .then(function(bits){
+      var bytes = new Uint8Array(bits);
+      var topicHex = Array.prototype.map.call(bytes.subarray(32, 48), function(b){
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+      return crypto.subtle.importKey("raw", bytes.subarray(0, 32),
+        { name: "AES-GCM" }, false, ["encrypt", "decrypt"])
+        .then(function(key){
+          roomKey = key;
+          topicBaseStr = "khazabalan/v1/" + topicHex;
+        });
+    });
+}
+function encryptText(plain){
+  var iv = new Uint8Array(12);
+  crypto.getRandomValues(iv);
+  return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, roomKey,
+      new TextEncoder().encode(plain))
+    .then(function(cipher){
+      var out = new Uint8Array(12 + cipher.byteLength);
+      out.set(iv); out.set(new Uint8Array(cipher), 12);
+      return bytesToB64(out);
+    });
+}
+function decryptText(payload){
+  if(!payload || !roomKey) return Promise.resolve(null);
+  var bytes;
+  try{ bytes = b64ToBytes(payload); }catch(e){ return Promise.resolve(null); }
+  if(bytes.length < 13) return Promise.resolve(null);
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.subarray(0, 12) },
+      roomKey, bytes.subarray(12))
+    .then(function(plain){ return new TextDecoder().decode(plain); })
+    .catch(function(){ return null; });
+}
+var publishChain = Promise.resolve();
+function publishSecure(topic, plain, opts){
+  publishChain = publishChain.then(function(){
+    return encryptText(plain).then(function(cipher){
+      if(pool) pool.publish(topic, cipher, opts || { qos: 1 });
+    });
+  }).catch(function(){});
+  return publishChain;
+}
+
+/* ============ تجمّع وسطاء MQTT (وسيطان عامان معًا) ============ */
+/* نتصل بالوسيطين في آن واحد وننشر على كليهما؛ إن حُجب أحدهما على شبكة
+   لاعب أكمل الآخر. التكرار يُصفّى برقم تسلسل الحالة ومعرّف كل رسالة. */
+function createPool(willTopic, willPayload, willRetain, onMessage, onBrokerConnect){
+  var clients = [], subs = {}, connected = 0, everConnected = false;
+  BROKERS.forEach(function(url){
+    var c = mqtt.connect(url, {
+      clientId: "khz-" + role + "-" + uid(),
+      clean: true, keepalive: 30, reconnectPeriod: 2500, connectTimeout: 10000,
+      will: { topic: willTopic, payload: willPayload, qos: 1, retain: !!willRetain }
+    });
+    c._up = false;
+    c.on("connect", function(){
+      if(!c._up){ c._up = true; connected++; }
+      everConnected = true;
+      Object.keys(subs).forEach(function(t){ c.subscribe(t, { qos: 1 }); });
+      updateConnPill();
+      onBrokerConnect();
+    });
+    function down(){ if(c._up){ c._up = false; connected--; } updateConnPill(); }
+    c.on("close", down); c.on("offline", down);
+    c.on("error", function(){ /* إعادة الاتصال تلقائية */ });
+    c.on("message", function(topic, payload){ onMessage(topic, payload.toString()); });
+    clients.push(c);
+  });
+  return {
+    publish: function(topic, payload, opts){
+      clients.forEach(function(c){ try{ c.publish(topic, payload, opts || { qos: 1 }); }catch(e){} });
+    },
+    subscribe: function(topic){
+      subs[topic] = true;
+      clients.forEach(function(c){ if(c.connected) c.subscribe(topic, { qos: 1 }); });
+    },
+    unsubscribe: function(topic){
+      delete subs[topic];
+      clients.forEach(function(c){ if(c.connected) c.unsubscribe(topic); });
+    },
+    connectedCount: function(){ return connected; },
+    everConnected: function(){ return everConnected; },
+    end: function(){ clients.forEach(function(c){ try{ c.end(true); }catch(e){} }); }
+  };
+}
+function updateConnPill(){
+  var pill = $("#connPill"); if(!pill || !pool) return;
+  var n = pool.connectedCount();
+  pill.className = "pill " + (n > 0 ? "on" : "off");
+  pill.innerHTML = '<span class="dot"></span>' + (n > 0 ? "متصل" : "يعيد الاتصال…");
+}
+/* ============ المضيف: مصدر الحقيقة ============ */
+var publishTimer = null;
+function hostPlayers(){ return host.players; }
+function playingIds(){ return host.players.filter(function(p){ return p.playing; }).map(function(p){ return p.id; }); }
+function findPlayer(id){ return host.players.filter(function(p){ return p.id === id; })[0] || null; }
+
+function createRoom(name, durationSec, hostPlays){
+  role = "host"; myName = name; myId = uid();
+  code = genCode();
+  host = {
+    hostId: myId, phase: "lobby", round: 0, plan: [], seq: 0,
+    durationSec: durationSec, endsAt: 0, hostPlays: hostPlays,
+    players: [{ id: myId, name: name, isHost: true, playing: hostPlays,
+                online: true, lastSeen: Date.now(), sessionId: sessionId,
+                done: false, total: 0, roundPoints: 0 }],
+    answers: {}, marks: {}, codeTries: 0, createdAt: Date.now()
+  };
+  myAnswers = emptyAnswers(); myDone = false;
+  renderKey = ""; render();
+  deriveRoomCrypto(code).then(function(){
+    return encryptText(JSON.stringify(
+      { hostId: myId, sessionId: sessionId, status: "offline", ts: Date.now() }));
+  }).then(function(willPayload){
+    if(role !== "host") return;
+    pool = createPool(presenceTopic(), willPayload, true, onHostMessage, function(){
+      publishPresence("online");
+      publishState();
+    });
+    pool.subscribe(toHostTopic());
+    pool.subscribe(stateTopic()); /* لاكتشاف تعارض الرمز مع غرفة أخرى */
+    every(20000, function(){ publishPresence("online"); });
+    every(5000, sweepPresence);
+    updateConnPill();
+  }).catch(function(){ toast("تعذر تجهيز اتصال الغرفة، أعد المحاولة"); });
+}
+function emptyAnswers(){ return ["","","","","","","","","",""]; }
+function publishPresence(status){
+  if(!pool) return Promise.resolve();
+  return publishSecure(presenceTopic(), JSON.stringify({
+    hostId: host.hostId, sessionId: sessionId, status: status, ts: Date.now()
+  }), { qos: 1, retain: true });
+}
+function buildState(){
+  var cur = host.round >= 1 ? host.plan[host.round - 1] : null;
+  var ids = playingIds();
+  var provisional = null;
+  if(host.phase === "judging") provisional = computePoints(host.answers, host.marks, ids).total;
+  var st = {
+    v: 1, hostId: host.hostId, seq: host.seq, hostNow: Date.now(),
+    phase: host.phase, round: host.round, totalRounds: TOTAL_ROUNDS,
+    groupId: cur ? cur.groupId : null, letter: cur ? cur.letter : null,
+    questions: cur ? GROUPS[cur.groupId] : [],
+    endsAt: host.endsAt, durationSec: host.durationSec,
+    players: host.players.map(function(p){
+      return { id: p.id, name: p.name, isHost: p.isHost, playing: p.playing,
+        online: p.online, done: p.done, total: p.total,
+        answeredCount: answeredCount(host.answers[p.id]),
+        roundPoints: provisional ? (provisional[p.id] || 0) : p.roundPoints };
+    })
+  };
+  if(host.phase === "judging" || host.phase === "results" || host.phase === "finished"){
+    st.answers = {}; st.marks = {};
+    ids.forEach(function(id){
+      st.answers[id] = host.answers[id] || emptyAnswers();
+      st.marks[id] = host.marks[id] || emptyAnswers().map(function(){ return false; });
+    });
+  }
+  return st;
+}
+function publishState(){
+  if(!pool || role !== "host") return;
+  host.seq++;
+  publishSecure(stateTopic(), JSON.stringify(buildState()), { qos: 1, retain: true });
+  refreshDynamic();
+}
+function schedulePublish(ms){
+  clearTimeout(publishTimer);
+  publishTimer = setTimeout(publishState, ms || 400);
+}
+function sweepPresence(){
+  if(role !== "host" || !host) return;
+  var changed = false, now = Date.now();
+  host.players.forEach(function(p){
+    if(p.isHost) return;
+    var on = (now - p.lastSeen) < 26000;
+    if(on !== p.online){ p.online = on; changed = true; }
+  });
+  if(changed) publishState();
+}
+function sendPrivateAnswers(playerId){
+  /* عند عودة لاعب أثناء الجولة نعيد له إجاباته المحفوظة عند المضيف */
+  if(host.phase !== "playing") return;
+  var p = findPlayer(playerId);
+  publishSecure(toPlayerTopic(playerId), JSON.stringify({
+    type: "your-answers", round: host.round,
+    answers: host.answers[playerId] || emptyAnswers(),
+    done: p ? p.done : false, msgId: uid()
+  }), { qos: 1 });
+}
+function rejectPlayer(playerId, reason, message){
+  publishSecure(toPlayerTopic(playerId),
+    JSON.stringify({ type: "reject", reason: reason, message: message, msgId: uid() }),
+    { qos: 1 });
+}
+function rekeyPlayer(oldId, newId){
+  ["answers", "marks"].forEach(function(k){
+    if(host[k][oldId]){ host[k][newId] = host[k][oldId]; delete host[k][oldId]; }
+  });
+}
+function onHostMessage(topic, payload){
+  if(!payload) return;
+  decryptText(payload).then(function(plain){
+    if(plain !== null) handleHostMessage(topic, plain);
+  });
+}
+function handleHostMessage(topic, payload){
+  if(topic === stateTopic()){
+    /* تعارض رمز: حالة حديثة من مضيف آخر قبل انضمام أي لاعب => غيّر الرمز */
+    if(!payload) return;
+    try{
+      var st = JSON.parse(payload);
+      if(st.hostId && st.hostId !== host.hostId &&
+         host.phase === "lobby" && host.players.length === 1 &&
+         Date.now() - host.createdAt < 20000 && host.codeTries < 3 &&
+         st.hostNow && (Date.now() - st.hostNow) < 3 * 3600 * 1000){
+        host.codeTries++;
+        var oldToHost = toHostTopic(), oldState = stateTopic();
+        pool.unsubscribe(oldToHost); pool.unsubscribe(oldState);
+        code = genCode();
+        deriveRoomCrypto(code).then(function(){
+          pool.subscribe(toHostTopic()); pool.subscribe(stateTopic());
+          publishPresence("online"); publishState(); renderKey = ""; render();
+          toast("تغيّر رمز الغرفة لتجنب التعارض، الرمز الجديد ظاهر عندك");
+        });
+      }
+    }catch(e){}
+    return;
+  }
+  if(topic !== toHostTopic() || !payload) return;
+  var msg; try{ msg = JSON.parse(payload); }catch(e){ return; }
+  if(!msg || !msg.type || !msg.playerId) return;
+  if(msg.msgId){ if(seenMsg[msg.msgId]) return; seenMsg[msg.msgId] = 1;
+    if(Object.keys(seenMsg).length > 600) seenMsg = {}; }
+  var p = findPlayer(msg.playerId);
+
+  if(msg.type === "join"){
+    var name = String(msg.name || "").trim().slice(0, 20);
+    if(!name) return;
+    if(p){
+      p.online = true; p.lastSeen = Date.now(); p.sessionId = msg.sessionId;
+      publishState(); sendPrivateAnswers(p.id); return;
+    }
+    var sameName = host.players.filter(function(x){
+      return normalizeAnswer(x.name) === normalizeAnswer(name);
+    })[0];
+    if(sameName){
+      var recentlyOnline = sameName.online && (Date.now() - sameName.lastSeen) < 12000;
+      if(sameName.isHost || (recentlyOnline && host.phase === "lobby")){
+        rejectPlayer(msg.playerId, "duplicate", "الاسم «" + name + "» مستخدم في الغرفة، اختر اسمًا آخر أو انتظر قليلًا إن كنت تعيد الدخول.");
+        return;
+      }
+      /* استعادة مكان لاعب انقطع أو حدّث الصفحة بنفس الاسم */
+      rekeyPlayer(sameName.id, msg.playerId);
+      sameName.id = msg.playerId; sameName.online = true;
+      sameName.lastSeen = Date.now(); sameName.sessionId = msg.sessionId;
+      publishState(); sendPrivateAnswers(sameName.id); return;
+    }
+    if(host.phase !== "lobby"){
+      rejectPlayer(msg.playerId, "started", "بدأت اللعبة في هذه الغرفة، لا يمكن الانضمام الآن.");
+      return;
+    }
+    if(playingIds().length >= MAX_PLAYERS){
+      rejectPlayer(msg.playerId, "full", "الغرفة ممتلئة.");
+      return;
+    }
+    host.players.push({ id: msg.playerId, name: name, isHost: false, playing: true,
+      online: true, lastSeen: Date.now(), sessionId: msg.sessionId,
+      done: false, total: 0, roundPoints: 0 });
+    publishState(); return;
+  }
+  if(!p || p.isHost) return;
+  if(msg.type === "ping"){
+    var was = p.online;
+    p.online = true; p.lastSeen = Date.now(); p.sessionId = msg.sessionId;
+    if(!was) publishState();
+  } else if(msg.type === "answers"){
+    if(!p.playing || msg.round !== host.round) return;
+    if(msg.n){
+      if(p.nSession !== msg.sessionId){ p.nSession = msg.sessionId; p.lastN = 0; }
+      if(msg.n < p.lastN) return; /* رسالة أقدم وصلت متأخرة */
+      p.lastN = msg.n;
+    }
+    var grace = host.phase === "judging" && Date.now() < host.endsAt + 4000;
+    if(host.phase !== "playing" && !grace) return;
+    if(!Array.isArray(msg.answers)) return;
+    var oldAnswers = host.answers[p.id] || emptyAnswers();
+    host.answers[p.id] = msg.answers.slice(0, 10).map(function(a){
+      return String(a == null ? "" : a).slice(0, 60);
+    });
+    while(host.answers[p.id].length < 10) host.answers[p.id].push("");
+    p.done = !!msg.done; p.online = true; p.lastSeen = Date.now();
+    if(grace && host.marks[p.id]){
+      /* إجابات وصلت بعد انتهاء الوقت بقليل: حدّث حكم الأسئلة المتغيرة فقط */
+      host.answers[p.id].forEach(function(a, qi){
+        if(a !== oldAnswers[qi]) host.marks[p.id][qi] = !!(a && String(a).trim());
+      });
+    }
+    schedulePublish(350);
+  } else if(msg.type === "leave"){
+    if(host.phase === "lobby"){
+      host.players = host.players.filter(function(x){ return x.id !== p.id; });
+    } else { p.online = false; }
+    publishState();
+  } else if(msg.type === "offline"){
+    if(p.sessionId === msg.sessionId && p.online){ p.online = false; publishState(); }
+  }
+}
+function resetMarks(playerId){
+  var ans = host.answers[playerId] || emptyAnswers();
+  host.marks[playerId] = ans.map(function(a){ return !!(a && String(a).trim()); });
+}
+/* انتقالات المضيف */
+function startGame(){
+  var groupOrder = shuffle(GROUPS.map(function(_, i){ return i; })).slice(0, TOTAL_ROUNDS);
+  host.plan = groupOrder.map(function(g){
+    return { groupId: g, letter: LETTERS[Math.floor(Math.random() * LETTERS.length)] };
+  });
+  host.players.forEach(function(p){ p.total = 0; p.roundPoints = 0; });
+  beginRound(1);
+}
+function beginRound(n){
+  host.round = n; host.phase = "playing";
+  host.answers = {}; host.marks = {};
+  host.players.forEach(function(p){ p.done = false; p.roundPoints = 0; });
+  myAnswers = emptyAnswers(); myDone = false; flushedAtZero = false;
+  host.endsAt = Date.now() + host.durationSec * 1000;
+  publishState(); renderKey = ""; render();
+}
+function endRound(){
+  if(host.phase !== "playing") return;
+  host.phase = "judging";
+  playingIds().forEach(resetMarks);
+  publishState(); renderKey = ""; render();
+}
+function approveRound(){
+  if(host.phase !== "judging") return;
+  var pts = computePoints(host.answers, host.marks, playingIds()).total;
+  host.players.forEach(function(p){
+    if(p.playing){ p.roundPoints = pts[p.id] || 0; p.total += p.roundPoints; }
+  });
+  host.phase = host.round >= TOTAL_ROUNDS ? "finished" : "results";
+  publishState(); renderKey = ""; render();
+}
+function backToJudging(){
+  if(host.phase !== "results") return;
+  host.players.forEach(function(p){
+    if(p.playing){ p.total -= p.roundPoints; p.roundPoints = 0; }
+  });
+  host.phase = "judging";
+  publishState(); renderKey = ""; render();
+}
+function newGame(){
+  host.phase = "lobby"; host.round = 0; host.plan = [];
+  host.answers = {}; host.marks = {};
+  host.players.forEach(function(p){ p.total = 0; p.roundPoints = 0; p.done = false; });
+  publishState(); renderKey = ""; render();
+}
+function endRoom(){
+  if(!pool){ leaveToHome(); return; }
+  pool.publish(stateTopic(), "", { qos: 1, retain: true });
+  var done = publishPresence("offline");
+  Promise.race([done, new Promise(function(r){ setTimeout(r, 700); })])
+    .then(leaveToHome);
+}
+/* ============ اللاعب ============ */
+function joinRoom(roomCode, name){
+  role = "player"; myName = name; myId = uid(); code = roomCode;
+  remote = null; boundHostId = null; lastSeq = -1;
+  hostOffline = false; welcomed = false; joinError = "";
+  myAnswers = emptyAnswers(); myDone = false; waitingSince = Date.now();
+  renderKey = ""; render();
+  deriveRoomCrypto(code).then(function(){
+    return encryptText(JSON.stringify(
+      { type: "offline", playerId: myId, sessionId: sessionId, msgId: uid() }));
+  }).then(function(willPayload){
+    if(role !== "player") return;
+    pool = createPool(toHostTopic(), willPayload, false, onPlayerMessage,
+      function(){ sendJoin(); });
+    pool.subscribe(stateTopic());
+    pool.subscribe(presenceTopic());
+    pool.subscribe(toPlayerTopic(myId));
+    every(6000, function(){ if(!welcomed && !joinError) sendJoin(); });
+    every(10000, function(){
+      if(welcomed) sendToHost({ type: "ping" });
+    });
+    updateConnPill();
+  }).catch(function(){ toast("تعذر تجهيز اتصال الغرفة، أعد المحاولة"); });
+}
+var sendCounter = 0;
+function sendToHost(msg){
+  if(!pool) return Promise.resolve();
+  msg.playerId = myId; msg.sessionId = sessionId; msg.msgId = uid();
+  msg.n = ++sendCounter;
+  return publishSecure(toHostTopic(), JSON.stringify(msg), { qos: 1 });
+}
+function sendJoin(){ sendToHost({ type: "join", name: myName }); }
+var answersTimer = null;
+function sendAnswers(immediate){
+  if(role === "host"){
+    if(host.hostPlays){
+      host.answers[myId] = myAnswers.slice();
+      var me = findPlayer(myId); if(me) me.done = myDone;
+      schedulePublish(350);
+    }
+    return;
+  }
+  var doSend = function(){
+    if(remote) sendToHost({ type: "answers", round: remote.round,
+      answers: myAnswers.slice(), done: myDone });
+  };
+  if(immediate){ clearTimeout(answersTimer); doSend(); }
+  else { clearTimeout(answersTimer); answersTimer = setTimeout(doSend, 700); }
+}
+var lastPresenceTs = 0;
+function onPlayerMessage(topic, payload){
+  if(topic === stateTopic() && !payload){
+    if(boundHostId){ joinError = "أنهى المضيف الغرفة."; welcomed = false; joinFinal = true; renderKey = ""; render(); }
+    return;
+  }
+  if(!payload) return;
+  decryptText(payload).then(function(plain){
+    if(plain !== null) handlePlayerMessage(topic, plain);
+  });
+}
+function handlePlayerMessage(topic, payload){
+  if(topic === stateTopic()){
+    var st; try{ st = JSON.parse(payload); }catch(e){ return; }
+    if(!st || !st.hostId) return;
+    if(st.hostNow && (Date.now() - st.hostNow) > 6 * 3600 * 1000) return; /* حالة قديمة محفوظة */
+    if(boundHostId && st.hostId !== boundHostId) return;
+    if(st.seq <= lastSeq && boundHostId) return;
+    var phaseChanged = !remote || remote.phase !== st.phase || remote.round !== st.round;
+    boundHostId = st.hostId; lastSeq = st.seq;
+    clockOffset = (st.hostNow || Date.now()) - Date.now();
+    remote = st; hostOffline = false;
+    var meIn = st.players.some(function(p){ return p.id === myId; });
+    if(meIn && !welcomed){
+      welcomed = true; joinError = "";
+      if(st.phase === "playing"){
+        /* استعادة إجاباتي إن كنت أعدت الدخول أثناء الجولة */
+        myDone = false;
+      }
+    }
+    if(phaseChanged && st.phase === "playing"){
+      myAnswers = emptyAnswers(); myDone = false; flushedAtZero = false;
+    }
+    if(phaseChanged){ renderKey = ""; render(); }
+    else refreshDynamic();
+    return;
+  }
+  if(topic === presenceTopic()){
+    if(!payload) return;
+    try{
+      var pr = JSON.parse(payload);
+      if(boundHostId && pr.hostId !== boundHostId) return;
+      if(pr.ts && pr.ts < lastPresenceTs) return;
+      if(pr.ts) lastPresenceTs = pr.ts;
+      hostOffline = pr.status === "offline";
+      refreshDynamic();
+    }catch(e){}
+    return;
+  }
+  if(topic === toPlayerTopic(myId)){
+    if(!payload) return;
+    try{
+      var msg = JSON.parse(payload);
+      if(msg.type === "your-answers"){
+        if(remote && msg.round === remote.round && Array.isArray(msg.answers)){
+          myAnswers = msg.answers.slice(0, 10);
+          while(myAnswers.length < 10) myAnswers.push("");
+          myDone = !!msg.done;
+          $all(".ans-input").forEach(function(inp){
+            var q = +inp.getAttribute("data-q");
+            inp.value = myAnswers[q] || "";
+            inp.classList.toggle("filled", !!String(myAnswers[q] || "").trim());
+          });
+          var oc = $("#ownCount");
+          if(oc) oc.textContent = answeredCount(myAnswers);
+        }
+        return;
+      }
+      if(msg.type === "reject"){
+        if(msg.reason === "duplicate"){
+          joinError = msg.message; renderKey = ""; render();
+        } else {
+          joinError = msg.message || "تعذر الانضمام.";
+          welcomed = false; joinFinal = true; renderKey = ""; render();
+        }
+      }
+    }catch(e){}
+  }
+}
+function leaveToHome(){
+  clearTimers();
+  if(pool){ pool.end(); pool = null; }
+  role = null; host = null; remote = null; boundHostId = null;
+  roomKey = null; topicBaseStr = ""; lastPresenceTs = 0;
+  lastSeq = -1; welcomed = false; joinError = ""; confirmAction = "";
+  renderKey = ""; render();
+}
+/* حالة موحدة للعرض أيًّا كان الدور */
+function viewState(){
+  if(role === "host") return buildState();
+  return remote;
+}
+function myPlayerEntry(st){
+  return st.players.filter(function(p){ return p.id === myId; })[0] || null;
+}
+/* ============ العرض ============ */
+var joinFinal = false;
+function avatarHtml(name, idx){
+  return '<span class="avatar" style="background:' + chipColor(idx) + '">' +
+    esc((name || "؟").trim().charAt(0) || "؟") + "</span>";
+}
+function playersListHtml(st){
+  if(!st.players.length) return '<div class="empty">لا لاعبين بعد</div>';
+  return st.players.map(function(p, i){
+    var tags = "";
+    if(p.isHost) tags += '<span class="tag host">' + (p.playing ? "المضيف والحكم" : "الحكم") + "</span>";
+    if(p.id === myId) tags += '<span class="tag me">أنت</span>';
+    var kick = (role === "host" && !p.isHost && st.phase === "lobby")
+      ? '<button class="kick" data-action="kick" data-id="' + p.id + '" aria-label="إخراج ' + esc(p.name) + '">×</button>' : "";
+    return "<li>" + avatarHtml(p.name, i) + '<span class="nm">' + esc(p.name) + "</span>" + tags +
+      '<span class="presence ' + (p.online ? "on" : "") + '"><span class="dot"></span>' +
+      (p.online ? "متصل" : "غير متصل") + "</span>" + kick + "</li>";
+  }).join("");
+}
+function progressHtml(st){
+  return st.players.filter(function(p){ return p.playing; }).map(function(p, i){
+    return '<div class="progress-row">' + avatarHtml(p.name, i) +
+      '<span class="nm">' + esc(p.name) + "</span>" +
+      (p.done ? '<span class="done-tag">خلّص</span>' : "") +
+      '<span class="cnt">' + p.answeredCount + " / 10" + (p.online ? "" : " · غير متصل") + "</span></div>";
+  }).join("");
+}
+function standingsHtml(st, showRound){
+  var sorted = st.players.filter(function(p){ return p.playing; })
+    .slice().sort(function(a, b){ return b.total - a.total; });
+  return sorted.map(function(p, i){
+    return '<li class="' + (i === 0 && p.total > 0 ? "first" : "") + '">' +
+      '<span class="rank">' + (i + 1) + "</span>" +
+      '<span><span class="nm">' + esc(p.name) + "</span>" +
+      (showRound ? '<br><span class="round-pts">هذه الجولة: +' + p.roundPoints + "</span>" : "") +
+      '</span><span class="total">' + p.total + "</span></li>";
+  }).join("");
+}
+function roomHeadHtml(){
+  var leaveBtn = role === "host"
+    ? '<button class="btn btn-danger-ghost btn-sm" data-action="end-room">' +
+      (confirmAction === "end-room" ? "تأكيد إنهاء الغرفة؟" : "إنهاء الغرفة") + "</button>"
+    : '<button class="btn btn-ghost btn-sm" data-action="leave">مغادرة</button>';
+  return '<div class="room-head">' +
+    '<span class="room-code" dir="ltr">' + esc(formatCode(code)) + "</span>" +
+    '<button class="btn btn-ghost btn-sm" data-action="copy-code">نسخ الرمز</button>' +
+    '<span class="pill" id="connPill"><span class="dot"></span>جارٍ الاتصال…</span>' +
+    '<span class="spacer"></span>' + leaveBtn + "</div>" +
+    '<div class="banner" id="hostBanner">المضيف غير متصل الآن، اللعبة متوقفة مؤقتًا حتى يعود. لا تغلق الصفحة.</div>';
+}
+function actionBarHtml(inner){
+  return '<div class="action-bar"><div class="inner">' + inner + "</div></div>";
+}
+function homeHtml(){
+  return '<section class="hero">' +
+    '<div class="strips" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
+    '<h1><span class="w1">إنسان</span> <span class="w2">حيوان</span> <span class="w3">خزعبلان</span></h1>' +
+    "<p>اللعبة الورقية نفسها، كل لاعب من جواله. المضيف ينشئ غرفة ويشارك رمزها، " +
+    "واللاعبون يفتحون هذا الرابط وينضمون بالرمز والاسم دون أي حساب.</p>" +
+    '<div class="rules">' +
+      '<span class="rule">10 جولات</span>' +
+      '<span class="rule r10">منفردة <b>10</b></span>' +
+      '<span class="rule r5">مكررة <b>5</b></span>' +
+      '<span class="rule r0">خاطئة <b>0</b></span>' +
+    "</div></section>" +
+    '<div class="cards">' +
+      '<section class="card"><h2>إنشاء غرفة</h2>' +
+      '<p class="sub">أنت المضيف والحكم: تبدأ الجولات وتؤشر صح/خطأ على الإجابات.</p>' +
+      '<label class="f" for="hostName">اسمك</label>' +
+      '<input type="text" id="hostName" maxlength="20" placeholder="مثال: محمد" value="' + esc(myName) + '" autocomplete="name">' +
+      '<label class="f" for="duration">وقت الجولة</label>' +
+      '<select id="duration">' +
+        '<option value="60">دقيقة</option>' +
+        '<option value="90">دقيقة ونصف</option>' +
+        '<option value="120" selected>دقيقتان</option>' +
+        '<option value="180">3 دقائق</option>' +
+        '<option value="240">4 دقائق</option>' +
+      "</select>" +
+      '<label class="switch-row"><span class="t">ألعب معهم' +
+      '<span class="d">أكتب إجاباتي وأحكّم في نفس الوقت</span></span>' +
+      '<span class="switch"><input type="checkbox" id="hostPlays" checked><span class="track"></span></span></label>' +
+      '<button class="btn btn-primary" data-action="create-room">إنشاء الغرفة</button>' +
+      "</section>" +
+      '<section class="card"><h2>الانضمام لغرفة</h2>' +
+      '<p class="sub">أدخل الرمز الذي أعطاك إياه المضيف واسمك، وانتظر بدء اللعبة.</p>' +
+      '<label class="f" for="joinCode">رمز الغرفة</label>' +
+      '<input type="text" id="joinCode" class="code-input" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
+      '<label class="f" for="joinName">اسمك</label>' +
+      '<input type="text" id="joinName" maxlength="20" placeholder="مثال: سارة" value="' + esc(myName) + '" autocomplete="name">' +
+      '<button class="btn btn-pink" data-action="join-room">انضمام</button>' +
+      "</section>" +
+    "</div>" +
+    '<section class="howto"><h3>كيف تُلعب؟</h3><ol>' +
+      "<li>المضيف ينشئ غرفة ويرسل <b>الرمز</b> للاعبين مع رابط هذه الصفحة.</li>" +
+      "<li>كل جولة: <b>مجموعة أسئلة</b> عشوائية لا تتكرر و<b>حرف</b> عشوائي، واكتب إجابة تبدأ بالحرف لكل سؤال قبل انتهاء الوقت.</li>" +
+      "<li>الحكم يؤشر <b>صح/خطأ</b>: المنفردة 10، والمكررة عند أكثر من لاعب 5 لكل واحد، والخاطئة أو الفارغة صفر.</li>" +
+      "<li>بعد <b>10 جولات</b> يفوز صاحب أعلى مجموع.</li>" +
+    "</ol></section>";
+}
+function waitingHtml(){
+  if(joinFinal){
+    return '<section class="panel waiting"><h2>تعذر الانضمام</h2>' +
+      '<p class="sub">' + esc(joinError || "حدث خطأ.") + "</p>" +
+      '<button class="btn btn-primary" data-action="go-home" style="max-width:320px;margin-inline:auto">رجوع</button></section>';
+  }
+  return '<section class="panel waiting"><div class="spinner" aria-hidden="true"></div>' +
+    "<h2>جارٍ الانضمام إلى الغرفة " + esc(formatCode(code)) + "</h2>" +
+    '<p class="sub" id="waitHint">نتصل بالمضيف… تأكد أن المضيف أنشأ الغرفة وأبقى صفحته مفتوحة.</p>' +
+    (joinError ? '<p class="form-error show">' + esc(joinError) + "</p>" : "") +
+    '<button class="btn btn-ghost mt" data-action="go-home">إلغاء</button></section>';
+}
+function lobbyHtml(st){
+  var playing = st.players.filter(function(p){ return p.playing; }).length;
+  var durText = st.durationSec >= 60
+    ? (st.durationSec / 60) + (st.durationSec === 60 ? " دقيقة" : " دقائق") : st.durationSec + " ثانية";
+  var hostControls = "";
+  if(role === "host"){
+    hostControls =
+      '<label class="f" for="lobbyDuration">وقت الجولة</label>' +
+      '<select id="lobbyDuration">' +
+      [60, 90, 120, 180, 240].map(function(d){
+        return '<option value="' + d + '"' + (d === st.durationSec ? " selected" : "") + ">" +
+          (d === 60 ? "دقيقة" : d === 90 ? "دقيقة ونصف" : (d / 60) + " دقائق") + "</option>";
+      }).join("") + "</select>";
+  }
+  var bar = role === "host"
+    ? '<span class="hint" id="lobbyCount">' + playing + " لاعب</span>" +
+      '<button class="btn btn-primary" id="startBtn" data-action="start-game"' +
+      (playing < 1 ? " disabled" : "") + ">ابدأ اللعبة — 10 جولات</button>"
+    : '<span class="hint">بانتظار المضيف يبدأ اللعبة…</span>';
+  return roomHeadHtml() +
+    '<section class="panel"><div class="big-code">' +
+    '<div class="lbl">رمز الغرفة — أعطه للاعبين</div>' +
+    '<div class="num">' + esc(formatCode(code)) + "</div></div>" +
+    '<p class="sub center">اللاعبون يفتحون رابط هذه الصفحة من جوالاتهم وينضمون بالرمز والاسم. ' +
+    "وقت الجولة: " + durText + ".</p>" + hostControls +
+    '<h3 class="font-head mt">اللاعبون</h3>' +
+    '<ul class="players" id="playersList">' + playersListHtml(st) + "</ul></section>" +
+    actionBarHtml(bar);
+}
+function playingHtml(st){
+  var iPlay = role === "player" || host.hostPlays;
+  var rows = st.questions.map(function(q, i){
+    var input = iPlay
+      ? '<input type="text" class="ans-input' + (myAnswers[i] ? " filled" : "") +
+        '" data-q="' + i + '" maxlength="60" value="' + esc(myAnswers[i] || "") +
+        '" placeholder="إجابة تبدأ بحرف ' + esc(st.letter) + '" autocomplete="off" aria-label="إجابة السؤال ' + (i + 1) + '">'
+      : "";
+    return '<div class="q-row"><span class="q-num" style="background:' + chipColor(i) + '">' + (i + 1) + "</span>" +
+      '<div class="q-body"><div class="q-text">' + esc(q) + "</div>" + input + "</div></div>";
+  }).join("");
+  var bar = "";
+  if(iPlay){
+    bar += '<span class="hint">أجبت عن <b id="ownCount">' + answeredCount(myAnswers) + "</b> من 10</span>" +
+      '<button class="btn ' + (myDone ? "btn-ghost" : "btn-primary") + '" id="doneBtn" data-action="done-toggle">' +
+      (myDone ? "خلّصت — اضغط للتراجع" : "خلّصت") + "</button>";
+  }
+  if(role === "host"){
+    bar += '<button class="btn btn-pink" data-action="end-round">' +
+      (confirmAction === "end-round" ? "تأكيد إنهاء الجولة؟" : "إنهاء الجولة والتحكيم") + "</button>";
+  }
+  if(!bar) bar = '<span class="hint">اللاعبون يكتبون إجاباتهم…</span>';
+  return roomHeadHtml() +
+    '<section class="panel"><div class="round-head">' +
+    '<div class="letter-badge" aria-label="حرف الجولة">' + esc(st.letter) + "</div>" +
+    '<div class="round-meta"><div class="r">الجولة ' + st.round + " من " + st.totalRounds + "</div>" +
+    '<div class="g">المجموعة ' + (st.groupId + 1) + " · إجابات تبدأ بحرف «" + esc(st.letter) + "»</div></div>" +
+    '<div class="timer" id="timerWrap"><div class="t" id="timerText">--:--</div><div class="lbl">الوقت المتبقي</div></div>' +
+    '</div><div class="timer-bar" id="timerBar"><i id="timerFill" style="width:100%"></i></div>' +
+    '<div class="progress-list" id="progressList">' + progressHtml(st) + "</div></section>" +
+    '<div class="q-list">' + rows + "</div>" +
+    actionBarHtml(bar);
+}
+function judgingHtml(st){
+  var ids = st.players.filter(function(p){ return p.playing; }).map(function(p){ return p.id; });
+  var pts = computePoints(st.answers || {}, st.marks || {}, ids);
+  var totals = st.players.filter(function(p){ return p.playing; }).map(function(p){
+    return '<span class="jt">' + esc(p.name) + ': <b data-jtotal="' + p.id + '">' +
+      (pts.total[p.id] || 0) + "</b></span>";
+  }).join("");
+  var sections = st.questions.map(function(q, qi){
+    var cards = st.players.filter(function(p){ return p.playing; }).map(function(p){
+      var ans = (st.answers[p.id] || [])[qi] || "";
+      var ok = !!(st.marks[p.id] || [])[qi] && !!String(ans).trim();
+      var points = pts.perQ[p.id][qi];
+      var controls;
+      if(role === "host"){
+        controls =
+          '<button class="mark-btn' + (ok ? " sel-ok" : "") + '" data-action="mark" data-player="' + p.id +
+            '" data-q="' + qi + '" data-val="1"' + (String(ans).trim() ? "" : " disabled") + ">صح</button>" +
+          '<button class="mark-btn' + (!ok ? " sel-no" : "") + '" data-action="mark" data-player="' + p.id +
+            '" data-q="' + qi + '" data-val="0">خطأ</button>';
+      } else {
+        controls = '<span class="mark-chip ' + (ok ? "ok" : "no") + '" data-chip="' + p.id + "-" + qi + '">' +
+          (ok ? "صح" : "خطأ") + "</span>";
+      }
+      return '<div class="ans-card' + (ok ? "" : " wrong") + '" data-card="' + p.id + "-" + qi + '">' +
+        '<div class="who">' + esc(p.name) + "</div>" +
+        '<div class="ans' + (String(ans).trim() ? "" : " empty-ans") + '">' +
+          (String(ans).trim() ? esc(ans) : "— فارغة —") + "</div>" +
+        '<div class="ans-foot">' + controls +
+        '<span class="pts p' + points + '" data-pts-player="' + p.id + '" data-pts-q="' + qi + '">' +
+          points + "</span></div></div>";
+    }).join("");
+    return '<section class="judge-q"><div class="judge-q-head">' +
+      '<span class="q-num" style="background:' + chipColor(qi) + '">' + (qi + 1) + "</span>" +
+      '<span class="q-text">' + esc(q) + "</span></div>" +
+      '<div class="ans-grid">' + cards + "</div></section>";
+  }).join("");
+  var bar = role === "host"
+    ? '<span class="hint">أشّر خطأ على الإجابات الخاطئة، والنقاط تُحسب تلقائيًا</span>' +
+      '<button class="btn btn-primary" data-action="approve">اعتماد نقاط الجولة</button>'
+    : '<span class="hint">الحكم يراجع الإجابات… النقاط تظهر مباشرة</span>';
+  return roomHeadHtml() +
+    '<section class="panel"><h2>التحكيم — الجولة ' + st.round + " من " + st.totalRounds + "</h2>" +
+    '<p class="sub">المجموعة ' + (st.groupId + 1) + " · الحرف «" + esc(st.letter) + "». " +
+    "الصحيحة المنفردة 10، والمكررة 5، والخاطئة أو الفارغة صفر.</p>" +
+    '<div class="judge-totals">' + totals + "</div></section>" +
+    sections + actionBarHtml(bar);
+}
+function resultsHtml(st, finished){
+  var sorted = st.players.filter(function(p){ return p.playing; })
+    .slice().sort(function(a, b){ return b.total - a.total; });
+  var head = "";
+  if(finished && sorted.length){
+    var top = sorted[0].total;
+    var winners = sorted.filter(function(p){ return p.total === top; })
+      .map(function(p){ return p.name; }).join(" و");
+    head = '<div class="winner"><div class="cup">الفائز</div>' +
+      '<div class="who">' + esc(winners) + "</div>" +
+      '<p class="sub">' + top + " نقطة بعد " + st.totalRounds + " جولات</p></div>";
+  } else {
+    head = "<h2>نتيجة الجولة " + st.round + " من " + st.totalRounds + "</h2>" +
+      '<p class="sub">المجموعة ' + (st.groupId + 1) + " · الحرف «" + esc(st.letter) + "»</p>";
+  }
+  var bar;
+  if(role === "host" && finished){
+    bar = '<button class="btn btn-ghost" data-action="end-room">' +
+      (confirmAction === "end-room" ? "تأكيد إنهاء الغرفة؟" : "إنهاء الغرفة") + "</button>" +
+      '<button class="btn btn-primary" data-action="new-game">لعبة جديدة بنفس الغرفة</button>';
+  } else if(role === "host"){
+    bar = '<button class="btn btn-ghost" data-action="back-judging">رجوع للتحكيم</button>' +
+      '<button class="btn btn-primary" data-action="next-round">الجولة ' + (st.round + 1) + "</button>";
+  } else if(finished){
+    bar = '<span class="hint">انتهت اللعبة</span>' +
+      '<button class="btn btn-ghost" data-action="leave">مغادرة</button>';
+  } else {
+    bar = '<span class="hint">بانتظار المضيف يبدأ الجولة التالية…</span>';
+  }
+  return roomHeadHtml() +
+    '<section class="panel">' + head +
+    '<ul class="standings" id="standingsList">' + standingsHtml(st, true) + "</ul></section>" +
+    actionBarHtml(bar);
+}
+function render(){
+  var app = $("#app");
+  if(!role){ app.innerHTML = homeHtml(); renderKey = "home"; return; }
+  if(role === "player" && !welcomed){
+    app.innerHTML = waitingHtml(); renderKey = "waiting"; updateConnPill(); return;
+  }
+  var st = viewState();
+  if(!st){ app.innerHTML = waitingHtml(); renderKey = "waiting"; return; }
+  renderKey = role + ":" + st.phase + ":" + st.round;
+  if(st.phase === "lobby") app.innerHTML = lobbyHtml(st);
+  else if(st.phase === "playing") app.innerHTML = playingHtml(st);
+  else if(st.phase === "judging") app.innerHTML = judgingHtml(st);
+  else if(st.phase === "results") app.innerHTML = resultsHtml(st, false);
+  else if(st.phase === "finished") app.innerHTML = resultsHtml(st, true);
+  window.scrollTo(0, 0);
+  updateConnPill(); refreshDynamic(); tick();
+}
+function refreshDynamic(){
+  if(!role) return;
+  updateConnPill();
+  var banner = $("#hostBanner");
+  if(banner) banner.classList.toggle("show", role === "player" && hostOffline && welcomed);
+  var st = viewState(); if(!st) return;
+  var key = role + ":" + st.phase + ":" + st.round;
+  if(key !== renderKey && !(role === "player" && !welcomed)){ render(); return; }
+  var pl = $("#playersList");
+  if(pl) pl.innerHTML = playersListHtml(st);
+  var lc = $("#lobbyCount");
+  if(lc) lc.textContent = st.players.filter(function(p){ return p.playing; }).length + " لاعب";
+  var sb = $("#startBtn");
+  if(sb) sb.disabled = st.players.filter(function(p){ return p.playing; }).length < 1;
+  var pr = $("#progressList");
+  if(pr) pr.innerHTML = progressHtml(st);
+  var sl = $("#standingsList");
+  if(sl && (st.phase === "results" || st.phase === "finished"))
+    sl.innerHTML = standingsHtml(st, true);
+  if(st.phase === "judging" && st.answers){
+    var ids = st.players.filter(function(p){ return p.playing; }).map(function(p){ return p.id; });
+    var pts = computePoints(st.answers, st.marks || {}, ids);
+    $all("[data-pts-player]").forEach(function(el){
+      var v = pts.perQ[el.getAttribute("data-pts-player")][+el.getAttribute("data-pts-q")];
+      el.textContent = v; el.className = "pts p" + v;
+    });
+    $all("[data-jtotal]").forEach(function(el){
+      el.textContent = pts.total[el.getAttribute("data-jtotal")] || 0;
+    });
+    st.players.filter(function(p){ return p.playing; }).forEach(function(p){
+      for(var q = 0; q < 10; q++){
+        var ans = (st.answers[p.id] || [])[q] || "";
+        var ok = !!(st.marks[p.id] || [])[q] && !!String(ans).trim();
+        var card = document.querySelector('[data-card="' + p.id + "-" + q + '"]');
+        if(card) card.classList.toggle("wrong", !ok);
+        var chip = document.querySelector('[data-chip="' + p.id + "-" + q + '"]');
+        if(chip){ chip.className = "mark-chip " + (ok ? "ok" : "no"); chip.textContent = ok ? "صح" : "خطأ"; }
+        $all('.mark-btn[data-player="' + p.id + '"][data-q="' + q + '"]').forEach(function(b){
+          var val = b.getAttribute("data-val") === "1";
+          b.className = "mark-btn" + (val === ok ? (ok ? " sel-ok" : " sel-no") : "");
+        });
+      }
+    });
+  }
+}
+/* ============ المؤقت ============ */
+function tick(){
+  if(role === "player" && !welcomed && pool){
+    var hint = $("#waitHint");
+    if(hint && Date.now() - waitingSince > 14000 && !joinError){
+      hint.textContent = pool.connectedCount() > 0
+        ? "لم نجد غرفة بهذا الرمز بعد. تأكد من الرمز، وأن المضيف أنشأ الغرفة وأبقى صفحته مفتوحة."
+        : "تعذر الاتصال بخادم المزامنة حتى الآن، ما زلنا نحاول. تحقق من اتصال الإنترنت.";
+    }
+    return;
+  }
+  var st = role ? viewState() : null;
+  if(!st || st.phase !== "playing") return;
+  var now = role === "host" ? Date.now() : Date.now() + clockOffset;
+  var remMs = st.endsAt - now;
+  var rem = Math.max(0, Math.ceil(remMs / 1000));
+  var tt = $("#timerText");
+  if(tt) tt.textContent = Math.floor(rem / 60) + ":" + ("0" + (rem % 60)).slice(-2);
+  var fill = $("#timerFill");
+  if(fill) fill.style.width = Math.max(0, Math.min(100, remMs / (st.durationSec * 1000) * 100)) + "%";
+  var low = rem <= 15;
+  var tw = $("#timerWrap"); if(tw) tw.classList.toggle("low", low);
+  var tb = $("#timerBar"); if(tb) tb.classList.toggle("low", low);
+  if(remMs <= 0){
+    if(role === "host") endRound();
+    else if(!flushedAtZero){
+      flushedAtZero = true;
+      sendAnswers(true);
+      $all(".ans-input").forEach(function(i){ i.disabled = true; });
+      toast("انتهى الوقت، أُرسلت إجاباتك");
+    }
+  }
+}
+setInterval(tick, 250);
+
+/* تحميل مكتبة MQTT مع مصادر بديلة إن حُجب مصدر على شبكة لاعب */
+var mqttLoading = null;
+function ensureMqtt(){
+  if(typeof mqtt !== "undefined") return Promise.resolve(true);
+  if(mqttLoading) return mqttLoading;
+  var sources = [
+    "https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js",
+    "https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"
+  ];
+  mqttLoading = new Promise(function(resolve){
+    (function tryNext(i){
+      if(typeof mqtt !== "undefined") return resolve(true);
+      if(i >= sources.length) return resolve(false);
+      var s = document.createElement("script");
+      s.src = sources[i];
+      s.onload = function(){ tryNext(i + 1); };
+      s.onerror = function(){ tryNext(i + 1); };
+      document.head.appendChild(s);
+    })(0);
+  });
+  return mqttLoading;
+}
+/* ============ الأحداث ============ */
+document.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-action]") : null;
+  if(!btn || btn.disabled) return;
+  var action = btn.getAttribute("data-action");
+  if(action !== "end-room" && action !== "end-round" && confirmAction){
+    confirmAction = ""; renderKey = ""; render();
+  }
+  switch(action){
+    case "create-room": {
+      var hn = $("#hostName").value.trim();
+      if(!hn){ toast("اكتب اسمك أولًا"); $("#hostName").focus(); return; }
+      if(!window.crypto || !crypto.subtle){ toast("المتصفح لا يدعم الاتصال المشفر للغرف"); return; }
+      var dur = +$("#duration").value, plays = $("#hostPlays").checked;
+      ensureMqtt().then(function(ok){
+        if(!ok){ toast("تعذر تحميل مكتبة المزامنة، تحقق من الإنترنت وأعد تحميل الصفحة"); return; }
+        createRoom(hn.slice(0, 20), dur, plays);
+      });
+      break;
+    }
+    case "join-room": {
+      var jc = normalizeCodeInput($("#joinCode").value);
+      var jn = $("#joinName").value.trim();
+      if(jc.length !== 8){ toast("رمز الغرفة 8 رموز مثل ABCD-2345"); $("#joinCode").focus(); return; }
+      if(!jn){ toast("اكتب اسمك أولًا"); $("#joinName").focus(); return; }
+      if(!window.crypto || !crypto.subtle){ toast("المتصفح لا يدعم الاتصال المشفر للغرف"); return; }
+      ensureMqtt().then(function(ok){
+        if(!ok){ toast("تعذر تحميل مكتبة المزامنة، تحقق من الإنترنت وأعد تحميل الصفحة"); return; }
+        joinFinal = false;
+        joinRoom(jc, jn.slice(0, 20));
+      });
+      break;
+    }
+    case "copy-code": {
+      var done = function(){ toast("نُسخ رمز الغرفة: " + formatCode(code)); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(formatCode(code)).then(done, function(){ toast("رمز الغرفة: " + formatCode(code)); });
+      } else toast("رمز الغرفة: " + formatCode(code));
+      break;
+    }
+    case "go-home": leaveToHome(); break;
+    case "leave": {
+      var sent = sendToHost({ type: "leave" });
+      Promise.race([sent, new Promise(function(r){ setTimeout(r, 700); })])
+        .then(leaveToHome);
+      break;
+    }
+    case "end-room":
+      if(confirmAction !== "end-room"){
+        confirmAction = "end-room"; renderKey = ""; render();
+        setTimeout(function(){ if(confirmAction === "end-room"){ confirmAction = ""; renderKey = ""; render(); } }, 4000);
+      } else { confirmAction = ""; endRoom(); }
+      break;
+    case "kick": {
+      var kid = btn.getAttribute("data-id");
+      host.players = host.players.filter(function(p){ return p.id !== kid; });
+      rejectPlayer(kid, "kicked", "أخرجك المضيف من الغرفة.");
+      publishState();
+      break;
+    }
+    case "start-game": startGame(); break;
+    case "end-round":
+      if(confirmAction !== "end-round"){
+        confirmAction = "end-round"; renderKey = ""; render();
+        setTimeout(function(){ if(confirmAction === "end-round"){ confirmAction = ""; renderKey = ""; render(); } }, 4000);
+      } else { confirmAction = ""; endRound(); }
+      break;
+    case "done-toggle": {
+      myDone = !myDone;
+      sendAnswers(true);
+      btn.textContent = myDone ? "خلّصت — اضغط للتراجع" : "خلّصت";
+      btn.className = "btn " + (myDone ? "btn-ghost" : "btn-primary");
+      if(role === "host") refreshDynamic();
+      break;
+    }
+    case "mark": {
+      if(role !== "host" || host.phase !== "judging") return;
+      var pid = btn.getAttribute("data-player"), q = +btn.getAttribute("data-q");
+      if(!host.marks[pid]) resetMarks(pid);
+      host.marks[pid][q] = btn.getAttribute("data-val") === "1";
+      refreshDynamic();
+      schedulePublish(300);
+      break;
+    }
+    case "approve": approveRound(); break;
+    case "back-judging": backToJudging(); break;
+    case "next-round": beginRound(host.round + 1); break;
+    case "new-game": newGame(); break;
+  }
 });
-async function boot(){render();if(session){setOnline(false);await api('state',{},true);}poll();setInterval(updateClock,200)}
-boot();
-</script></body></html>
+document.addEventListener("input", function(e){
+  var t = e.target;
+  if(t.classList && t.classList.contains("ans-input")){
+    var q = +t.getAttribute("data-q");
+    myAnswers[q] = t.value;
+    t.classList.toggle("filled", !!t.value.trim());
+    var oc = $("#ownCount");
+    if(oc) oc.textContent = answeredCount(myAnswers);
+    sendAnswers(false);
+  }
+  if(t.id === "joinCode") t.value = t.value.toUpperCase().replace(/[^A-Z2-9-]/g, "").slice(0, 9);
+});
+document.addEventListener("change", function(e){
+  if(e.target.id === "lobbyDuration" && role === "host"){
+    host.durationSec = +e.target.value;
+    publishState();
+    toast("وقت الجولة: " + e.target.options[e.target.selectedIndex].text);
+  }
+});
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  if(e.target.id === "hostName"){
+    var b = document.querySelector('[data-action="create-room"]'); if(b) b.click();
+  }
+  if(e.target.id === "joinCode" || e.target.id === "joinName"){
+    var b2 = document.querySelector('[data-action="join-room"]'); if(b2) b2.click();
+  }
+});
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "hidden" && role === "player" && welcomed) sendAnswers(true);
+});
+render();
+</script>
+</body>
+</html>
